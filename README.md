@@ -1,4 +1,5 @@
 # bazelbuild-29176-reproducer
+This is a small reproducer repo for https://github.com/bazelbuild/bazel/issues/29176
 
 To reproduce the bug run:
 
