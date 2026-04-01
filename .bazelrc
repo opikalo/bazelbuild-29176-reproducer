@@ -1,0 +1,19 @@
+
+# Ensure internal SSL certificates are used to allow access to the internet
+#startup --host_jvm_args=-Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts
+common --build_event_json_file=/tmp/bep.json
+
+#common --@rules_python//python/config_settings:exec_tools_toolchain=disabled
+build --disk_cache=/tmp/bazel/disk-cache
+#build --remote_cache
+
+#common --bes_results_url=https://buildbuddy.data.corp.intusurg.com/invocation/
+#common --bes_backend=grpcs://buildbuddy-grpc.data.corp.intusurg.com
+
+# BuildBuddy remote cache setup
+#build --remote_cache=grpcs://buildbuddy-grpc.data.corp.intusurg.com
+#build --remote_timeout=7200
+#build --remote_header=x-buildbuddy-api-key=Z98hxeYQpQg48jyAGcjV
+
+# Enable compression (must have cache: zstd_transcoding_enabled: true on BB side)
+#build --remote_cache_compression
